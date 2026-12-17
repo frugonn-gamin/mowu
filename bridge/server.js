@@ -27,7 +27,7 @@ const PROTOCOL_VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05
 const TOOLS = JSON.parse(fs.readFileSync(new URL('../extension/tool-defs.json', import.meta.url), 'utf8'));
 
 const INSTRUCTIONS = `Mowu drives the user's real Chrome browser.
-- Start with tabs_list: it shows the user's tabs by window and tab group, which one is displayed, and which ones Mowu opened. tab_focus switches tabs. tab_open opens a tab in the background (active=true to show it), in the green "Mowu" tab group that holds the task's tabs. group_tabs / group_update / ungroup_tabs organize tab groups. (If the user limited Mowu to its "Mowu" group, you only see that group.)
+- Start with tabs_list: it shows the user's tabs by window and tab group, which one is displayed, and which ones Mowu opened. tab_focus switches tabs. tab_open opens a tab in the background (active=true to show it), in the blue "Mowu" tab group that holds the task's tabs. group_tabs / group_update / ungroup_tabs organize tab groups. (If the user limited Mowu to its "Mowu" group, you only see that group.)
 - Prefer opening a new tab over navigating away from a tab the user has open. Close the tabs you opened when you no longer need them (tab_close with opened=true); never close the user's own tabs without asking.
 - Forms: fill the known fields with fill_form in one call, check, then click the submit button. Password and payment-card fields are refused: ask the user (in your own chat) to fill them.
 - While you act, the page shows a glowing blue-violet frame, your cursor and a Stop button; if the user presses Stop, the tools refuse your calls for a few seconds: stop and ask the user.

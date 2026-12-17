@@ -1,6 +1,6 @@
 # Mowu : un assistant qui pilote Chrome, avec le modèle de votre choix
 
-Mowu est une extension Chrome libre (licence MIT) créée par [Gam’in Tech](https://gamin.kids). Mowu, la mascotte de Gam’in, vit dans le panneau latéral : vous lui confiez une tâche, elle la fait dans vos onglets, avec le modèle que vous choisissez (Claude, GPT, Gemini, Mistral, Groq, DeepSeek, Grok, OpenRouter, ou un modèle local avec Ollama, LM Studio, vLLM…).
+Mowu est une extension Chrome libre (licence MIT) créée par [Gam’in Tech](https://gamin.kids). Mowu, l’assistant de Gam’in et le compagnon de l’équipe, vit dans le panneau latéral : vous lui confiez une tâche, il la fait dans vos onglets, avec le modèle que vous choisissez (Claude, GPT, Gemini, Mistral, Groq, DeepSeek, Grok, OpenRouter, ou un modèle local avec Ollama, LM Studio, vLLM…).
 
 Un petit serveur MCP donne aussi les outils navigateur de Mowu à OpenCode, ou à tout client MCP (Claude Code, Cursor…).
 
@@ -23,7 +23,7 @@ Mowu lit la page (un plan avec des références `r12`), clique, survole, glisse,
 - **Mowu parle** : les réponses peuvent être lues à voix haute (toujours, jamais, ou seulement quand vous avez dicté), et chaque réponse a un bouton pour l’écouter.
 - **Dictée vocale** : le bouton micro dicte votre demande (reconnaissance sur l’appareil quand Chrome le permet). Le micro s’autorise une fois, dans un onglet que Mowu ouvre pour ça.
 - **Suggestions selon vos habitudes** : Mowu retient vos demandes (site, jour, moment) et vous propose les tâches que vous faites souvent, sur l’écran « Nouvelle tâche ». Désactivable, effaçable.
-- **Elle apprend de vos retours** : 👍 / 👎 sous chaque réponse, avec la raison (trop long, pas ce que je voulais, résultat faux…). Ces retours deviennent des consignes pour les tâches suivantes.
+- **Il apprend de vos retours** : 👍 / 👎 sous chaque réponse, avec la raison (trop long, pas ce que je voulais, résultat faux…). Ces retours deviennent des consignes pour les tâches suivantes.
 - **Mémoire partagée** entre les conversations : ce que vous lui demandez de retenir, vos préférences.
 - **Copier** une réponse en un clic.
 
@@ -31,7 +31,7 @@ Mowu lit la page (un plan avec des références `r12`), clique, survole, glisse,
 
 | Mode | Ce que fait Mowu |
 |---|---|
-| **Auto** (défaut) | agit seule ; demande votre accord avant un paiement, un envoi ou une suppression |
+| **Auto** (défaut) | agit seul ; demande votre accord avant un paiement, un envoi ou une suppression |
 | **Planifier** | propose d’abord un plan (étapes et sites) ; rien ne se passe avant votre accord, que vous pouvez aussi amender |
 | **Demander** | demande la permission avant sa première action sur chaque site (une fois, toujours, ou refuser) |
 
@@ -44,13 +44,13 @@ Mowu lit la page (un plan avec des références `r12`), clique, survole, glisse,
 
 ## Pendant une tâche
 
-- **Un contenant par tâche** : chaque onglet peut avoir sa propre conversation et son propre groupe d’onglets. La page de départ et les pages de travail y sont rangées, les pop-ups aussi. Vert pendant le travail, jaune quand Mowu attend votre réponse, gris au repos.
+- **Un contenant par tâche** : chaque onglet peut avoir sa propre conversation et son propre groupe d’onglets. La page de départ et les pages de travail y sont rangées, les pop-ups aussi. Bleu pendant le travail (la couleur de Mowu), jaune quand Mowu attend votre réponse, gris au repos.
 - **Cadre bleu-violet**, la couleur de Mowu : l’onglet où Mowu agit est encadré, avec son curseur et un bandeau « Mowu travaille dans cet onglet » muni d’un bouton **Arrêter**. Un raccourci pour arrêter se règle dans `chrome://extensions/shortcuts`.
 - **Le détail est replié** : les actions de Mowu tiennent sur une ligne (« 5 actions · voir le détail ») sous chaque réponse ; dépliez-la pour tout voir, ou affichez toujours le détail dans les réglages.
 - **Questions à boutons**, avec « Autre réponse » et « Passer ». Un message tapé pendant le travail parvient à Mowu à l’étape suivante, sans l’arrêter.
-- **Mots de passe** : Mowu ne les tape jamais. Elle ouvre une saisie sécurisée, ou se connecte avec un compte de votre coffre ; ce que vous tapez va directement dans la page, sans passer par le modèle.
-- **La réponse est montrée là où elle se trouve** : à la fin, Mowu affiche la page qui contient l’information la plus pertinente (après une recherche, le meilleur résultat, pas la liste), défile jusqu’au passage et le surligne. Elle reste sur cette page, sans revenir à l’onglet de départ.
-- **Elle referme ce qu’elle ouvre**, sauf la page de la réponse, et ne ferme pas vos onglets sans votre accord.
+- **Mots de passe** : Mowu ne les tape jamais. Il ouvre une saisie sécurisée, ou se connecte avec un compte de votre coffre ; ce que vous tapez va directement dans la page, sans passer par le modèle.
+- **La réponse est montrée là où elle se trouve** : à la fin, Mowu affiche la page qui contient l’information la plus pertinente (après une recherche, le meilleur résultat, pas la liste), défile jusqu’au passage et le surligne. Il reste sur cette page, sans revenir à l’onglet de départ.
+- **Il referme ce qu’il ouvre**, sauf la page de la réponse, et ne ferme pas vos onglets sans votre accord.
 
 ## Ce que Mowu garde pour vous
 
@@ -174,7 +174,7 @@ extension/
     assistant.js          habitudes, suggestions, voix, retours 👍/👎
     profile.js            export / import du profil (JSON, Markdown)
     dictation.js, mic.*   dictée vocale
-    mowu.js               la mascotte (SVG et poses)
+    mowu.js               le personnage de Mowu (SVG et poses)
     views.js              historique, tâches, mémoire, fichiers, coffre, aide, à propos
     vault.js, store.js, mcp-client.js, panel-tools.js…
 bridge/
@@ -184,4 +184,4 @@ bridge/
 
 ## Licence
 
-[MIT](LICENSE) © 2026 Gam’in Tech SAS. Mowu est la mascotte de Gam’in.
+[MIT](LICENSE) © 2026 Gam’in Tech SAS. Mowu est l’assistant de Gam’in, le compagnon de l’équipe.

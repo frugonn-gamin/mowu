@@ -273,7 +273,7 @@ async function main() {
     const mainTab = Number(textOf(r).match(/Onglet (\d+)/)[1]);
     list = textOf(await bridge.call('tabs_list'));
     assert.match(list, new RegExp(`tabId ${mainTab} \\(onglet de l'agent, ouvert par Mowu\\) : Page de test`), list);
-    assert.match(list, /Groupe « ✦ OpenCode » — groupId \d+, green \(le groupe de cette tâche\)/, list);
+    assert.match(list, /Groupe « ✦ OpenCode » — groupId \d+, blue \(le groupe de cette tâche\)/, list);
     console.log("✓ tab_open en arrière-plan dans le groupe vert « ✦ OpenCode » (la session d'OpenCode), marqué « ouvert par Mowu »");
 
     r = await bridge.call('read_page', {});
@@ -404,7 +404,7 @@ async function main() {
     });
     console.log('✓ fill_form : texte, e-mail, zone de texte, liste, case, radio, date ; mot de passe refusé ; formulaire envoyé');
 
-    // The frame is on the page the agent works on, and the group is green.
+    // The frame is on the page the agent works on, and the group is blue.
     const formPage = await cdp.attachToUrl(SITE + '/form');
     assert.equal(await cdp.eval(formPage, `!!document.querySelector('pilote-overlay')`), true);
     assert.equal(await cdp.eval(formPage, `document.querySelector('pilote-overlay').style.display`), 'block');
@@ -761,7 +761,7 @@ async function main() {
     await waitPanel(/Que doit faire Mowu dans cet onglet[\s\S]*Tâches en cours[\s\S]*Tâche A longue/, 'la vue nouvelle tâche (B), avec A en cours');
     await say('Tâche B rapide');
     await waitPanel(/B a vu A\./, 'la tâche B');
-    assert.match(await groupOf(T3), /^✦ Tâche A longue\|green$/);
+    assert.match(await groupOf(T3), /^✦ Tâche A longue\|blue$/);
     assert.match(await groupOf(T4), /^✦ Tâche B rapide\|/);
     await shot('panneau-deux-taches.png');
     await P(`chrome.tabs.update(${T3}, { active: true })`);
@@ -1044,6 +1044,7 @@ async function main() {
     assert.match(aboutText, /Version 0\.3\.0/);
     assert.match(aboutText, /Licence MIT/);
     assert.match(aboutText, /gamin\.kids/);
+    assert.match(aboutText, /l’assistant de Gam’in, le compagnon de l’équipe/);
     await shot('panneau-a-propos.png');
     await shot('panneau-a-propos-sombre.png', { dark: true });
     await nav('chat');
@@ -1070,7 +1071,7 @@ async function main() {
     assert.ok(!r.isError, textOf(r));
     list = textOf(await bridge.call('tabs_list'));
     assert.match(list, /Accès limité au groupe de cette tâche/);
-    assert.match(list, /Groupe « ✦ OpenCode » — groupId \d+, (green|grey)/);
+    assert.match(list, /Groupe « ✦ OpenCode » — groupId \d+, (blue|grey)/);
     assert.match(list, /Page 2/);
     assert.doesNotMatch(list, /Page de test/);
     console.log('✓ réglage « Seulement le groupe de la tâche » respecté');

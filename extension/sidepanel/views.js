@@ -368,7 +368,7 @@ function connectors(el) {
 // ---------------------------------------------------------------- help
 
 function help(el) {
-  const fig = mowu({ pose: 'hi', size: 92, label: 'Mowu, la mascotte' });
+  const fig = mowu({ pose: 'hi', size: 92, label: 'Mowu, l’assistant de Gam’in' });
   el.append(
     h('div', { class: 'help-hero' },
       h('button', { type: 'button', class: 'hero-mowu', title: 'Coucou !', 'aria-label': 'Faire sauter Mowu', onclick: () => setPose(fig, 'ja') }, fig),
@@ -400,7 +400,7 @@ const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' },
 
 function about(el) {
   const v = chrome.runtime.getManifest().version;
-  const fig = mowu({ pose: 'hi', size: 84, label: 'Mowu, la mascotte de Gam’in' });
+  const fig = mowu({ pose: 'hi', size: 84, label: 'Mowu, l’assistant de Gam’in' });
   el.append(
     h('div', { class: 'about-hero' },
       h('button', { type: 'button', class: 'hero-mowu', title: 'Lowa !', 'aria-label': 'Faire sauter Mowu', onclick: () => setPose(fig, 'ja') }, fig),
@@ -411,7 +411,7 @@ function about(el) {
     h('div', { class: 'section-title', style: 'margin: 16px 2px 8px' }, 'Créé par Gam’in Tech'),
     h('div', { class: 'tip about-card' }, icon('star', 18), h('div', {},
       h('h3', {}, 'Gam’in Tech SAS'),
-      h('p', {}, 'Une entreprise de l’économie sociale et solidaire (ESS), fondée fin 2024, basée à Paris et à Château-Thierry. Mowu est la mascotte de Gam’in : on l’a mise dans Chrome pour qu’elle vous aide au quotidien.'),
+      h('p', {}, 'Une entreprise de l’économie sociale et solidaire (ESS), fondée fin 2024, basée à Paris et à Château-Thierry. Mowu est l’assistant de Gam’in, le compagnon de l’équipe : on l’a mis dans Chrome pour qu’il vous aide au quotidien.'),
       h('p', { class: 'links' }, link('https://gamin.kids', 'gamin.kids'), ' · ', link('mailto:contact@gamin.kids', 'contact@gamin.kids')))),
     h('div', { class: 'section-title', style: 'margin: 16px 2px 8px' }, 'Vos données'),
     h('div', { class: 'tips' },

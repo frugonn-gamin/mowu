@@ -1,4 +1,4 @@
-// Mowu, the extension's mascot (drawn from the user's own Mowu character):
+// Mowu, Gam'in's assistant and the team's companion (drawn from the user's own Mowu character):
 // a round blue creature with an antenna of three coloured tiles.
 // Poses: n (idle), hi (waves hello), ja (happy), ue (sad), ho (surprised), ka (asks),
 // ki (listens), de (thinks). The animations live in style.css (.mowu).

@@ -6,7 +6,7 @@ Analyse de leur fonctionnement, faite à partir des extensions installées. Aucu
 
 | Fonction | Claude in Chrome | HoloTab | Mowu |
 |---|---|---|---|
-| Un groupe d'onglets par tâche, qui sert de contenant | oui (orange, titre ⌛ / 🔔 / ✅) | oui (orange au travail, gris au repos) | oui : un groupe par tâche, vert au travail, jaune en attente, gris au repos |
+| Un groupe d'onglets par tâche, qui sert de contenant | oui (orange, titre ⌛ / 🔔 / ✅) | oui (orange au travail, gris au repos) | oui : un groupe par tâche, bleu au travail, jaune en attente, gris au repos |
 | Onglets de travail ouverts en arrière-plan dans ce groupe | oui | oui | oui |
 | Les pop-ups rejoignent le groupe | oui | non vérifié | oui |
 | Ne ferme que ses propres onglets | oui | oui | oui (`tab_close opened: true`) |

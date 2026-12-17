@@ -16,7 +16,7 @@ import { pageDom } from './page-dom.js';
 import { pageOverlay } from './overlay.js';
 
 const GROUP_COLORS = ['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange'];
-const STATE_COLOR = { running: 'green', waiting: 'yellow', idle: 'grey' };
+const STATE_COLOR = { running: 'blue', waiting: 'yellow', idle: 'grey' }; // blue: Mowu's colour
 export const OPENCODE = 'opencode';
 
 class ToolError extends Error {}

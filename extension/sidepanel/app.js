@@ -440,7 +440,7 @@ async function renderDraft() {
     type: 'button', class: 'suggestion',
     onclick: () => { $('input').value = t; autoGrow(); $('input').focus(); },
   }, t);
-  const fig = mowu({ pose: 'hi', size: 76, label: 'Mowu, la mascotte' });
+  const fig = mowu({ pose: 'hi', size: 76, label: 'Mowu, l’assistant de Gam’in' });
   const bubble = h('div', { class: 'bubble', role: 'note' });
   // Mowu greets, then suggests what the user often does here, or gives a tip.
   const tip = (first = false) => {
