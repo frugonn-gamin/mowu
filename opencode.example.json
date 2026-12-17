@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "pilote": {
+      "type": "local",
+      "command": ["node", "/CHEMIN/VERS/pilote/bridge/server.js"],
+      "enabled": true
+    }
+  }
+}

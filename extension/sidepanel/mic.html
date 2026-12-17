@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mowu · Micro</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+    main { max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+    h1 { font-family: var(--round); font-size: 22px; margin: 0; }
+    p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.55; }
+    .btn.primary { height: 40px; padding: 0 18px; font-size: 14px; }
+    #state { min-height: 1.5em; font-weight: 600; }
+    #state.ok { color: var(--ok); }
+    #state.no { color: var(--danger); }
+    ol { text-align: left; color: var(--text-2); font-size: 13.5px; margin: 0; padding-left: 20px; line-height: 1.6; }
+    code { font-family: var(--mono); font-size: 12.5px; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="mowu"></div>
+    <h1>Mowu aimerait vous entendre</h1>
+    <p>Pour dicter vos demandes, Chrome doit autoriser le micro pour Mowu. Le son sert seulement à écrire votre message, pendant que le micro du panneau est allumé.</p>
+    <button type="button" id="allow" class="btn primary">Autoriser le micro</button>
+    <p id="state" role="status"></p>
+    <ol id="blocked" hidden>
+      <li>Cliquez sur l'icône à gauche de l'adresse de cette page.</li>
+      <li>Passez « Micro » sur « Autoriser ».</li>
+      <li>Revenez au panneau et touchez à nouveau le micro.</li>
+    </ol>
+  </main>
+  <script type="module" src="mic.js"></script>
+</body>
+</html>

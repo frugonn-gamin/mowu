@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mowu</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="connectors.css">
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" class="brand" id="brand" title="Mowu : aide et astuces"><span>Mowu</span></button>
+    <button id="modelBtn" class="model-chip" type="button" title="Changer de modèle"></button>
+    <span id="bridge" class="bridge" role="status"><i></i><span>OpenCode</span></span>
+    <button id="helpBtn" class="icon-btn" type="button" data-icon="help" aria-label="Aide" title="Aide et astuces de Mowu"></button>
+    <button id="newTask" class="icon-btn primary" type="button" data-icon="plus" aria-label="Nouvelle tâche dans un nouvel onglet" title="Nouvelle tâche dans un nouvel onglet"></button>
+  </header>
+
+  <nav id="nav" aria-label="Sections de Mowu">
+    <button type="button" data-view="chat" data-icon="chat" aria-label="Discussion" title="Discussion : la tâche de l'onglet affiché"><span class="lbl">Discussion</span></button>
+    <button type="button" data-view="history" data-icon="history" aria-label="Historique" title="Historique des conversations"><span class="lbl">Historique</span></button>
+    <button type="button" data-view="tasks" data-icon="star" aria-label="Tâches" title="Tâches enregistrées"><span class="lbl">Tâches</span></button>
+    <button type="button" data-view="memory" data-icon="memory" aria-label="Mémoire" title="Mémoire partagée entre les tâches"><span class="lbl">Mémoire</span></button>
+    <button type="button" data-view="files" data-icon="folder" aria-label="Fichiers" title="Fichiers"><span class="lbl">Fichiers</span></button>
+    <button type="button" data-view="vault" data-icon="key" aria-label="Identifiants" title="Identifiants (coffre chiffré)"><span class="lbl">Identifiants</span></button>
+    <button type="button" data-view="connectors" data-icon="plug" aria-label="Connecteurs" title="Connecteurs MCP"><span class="lbl">Connecteurs</span></button>
+    <span class="spacer"></span>
+    <button type="button" data-view="settings" data-icon="settings" aria-label="Réglages" title="Réglages"><span class="lbl">Réglages</span></button>
+  </nav>
+
+  <main id="chat">
+    <div class="chathead">
+      <span id="chatMowu" aria-hidden="true"></span>
+      <span id="chatTitle"></span>
+      <span id="chatState" class="badge"></span>
+      <button type="button" id="compactBtn" class="icon-btn" data-icon="compact" data-icon-size="16" hidden aria-label="Compacter la conversation"></button>
+      <button type="button" id="saveTask" class="ghost-btn" data-icon="star" data-icon-size="16" hidden title="Enregistrer comme tâche réutilisable">Mémoriser</button>
+    </div>
+    <div id="threads">
+      <div id="draft"></div>
+    </div>
+    <form id="composer">
+      <div class="composer-box">
+        <div id="attached" hidden></div>
+        <div id="listenBar" class="listen-bar" role="status" hidden></div>
+        <textarea id="input" rows="1" aria-label="Message à Mowu" placeholder="Votre demande… (Entrée pour envoyer, Maj+Entrée pour aller à la ligne)"></textarea>
+        <div class="composer-bar">
+          <button type="button" id="attach" class="icon-btn" data-icon="paperclip" aria-label="Joindre des fichiers de l'ordinateur" title="Joindre des fichiers (ou glissez-les sur le panneau)"></button>
+          <input type="file" id="attachInput" multiple hidden>
+          <button type="button" id="mic" class="icon-btn mic-btn" data-icon="mic" aria-label="Dicter" aria-pressed="false" title="Dicter votre demande"></button>
+          <button type="button" id="modeBtn" class="mode-chip" aria-haspopup="menu" aria-expanded="false"></button>
+          <span id="tabChip" class="tab-chip"></span>
+          <button type="button" id="stop" class="stop-btn" data-icon="stop" data-icon-size="14" hidden>Arrêter</button>
+          <button type="submit" id="send" class="send-btn" data-icon="send" aria-label="Envoyer" title="Envoyer (Entrée)"></button>
+        </div>
+      </div>
+      <div id="modeMenu" class="mode-menu" role="menu" aria-label="Mode de fonctionnement" hidden></div>
+    </form>
+  </main>
+
+  <section id="pane" class="pane" hidden></section>
+
+  <section id="settings" class="pane" hidden>
+    <div class="pane-head">
+      <h2>Réglages</h2>
+      <p class="muted">Le modèle utilisé par Mowu et ce qu'il a le droit de faire.</p>
+    </div>
+
+    <div class="group">
+      <h3>Modèle</h3>
+      <label>Fournisseur
+        <select id="provider"></select>
+      </label>
+      <label>URL de l'API
+        <input id="baseUrl" type="url" spellcheck="false">
+      </label>
+      <label>Clé API <span class="muted" id="keyHint"></span>
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Modèle
+        <div class="row">
+          <input id="model" list="modelList" spellcheck="false">
+          <button type="button" id="loadModels" class="btn">Lister</button>
+        </div>
+        <datalist id="modelList"></datalist>
+      </label>
+      <label class="check"><input id="vision" type="checkbox"> Envoyer les captures d'écran au modèle (vision)</label>
+      <label class="check"><input id="adaptive" type="checkbox"> Modèle adaptatif : choisir le modèle selon la demande</label>
+      <div class="row tiers">
+        <label>Rapide<input id="tierFast" list="modelList" spellcheck="false"></label>
+        <label>Puissant<input id="tierStrong" list="modelList" spellcheck="false"></label>
+      </div>
+      <span class="field-hint">Le modèle ci-dessus sert aux demandes courantes. Rapide : demandes simples (résumer, traduire, ouvrir un site). Puissant : tâches en plusieurs étapes, longues ou avec des fichiers. Vides : la suggestion grisée, sinon le modèle ci-dessus.</span>
+      <label class="check"><input id="subAgents" type="checkbox"> Sous-agents : Mowu peut confier du travail de texte (résumer, extraire, comparer, rédiger) à d'autres modèles, en parallèle</label>
+      <label>Étapes maximum par demande
+        <input id="maxSteps" type="number" min="1" max="200">
+      </label>
+    </div>
+
+    <div class="group">
+      <h3>Navigateur</h3>
+      <label>Onglets accessibles à l'agent
+        <select id="tabAccess">
+          <option value="all">Tous mes onglets (changer d'onglet, en ouvrir, gérer les groupes)</option>
+          <option value="group">Seulement le groupe d'onglets de la tâche</option>
+        </select>
+      </label>
+      <label>Mode de fonctionnement (aussi dans la barre du message, ou Maj+Tab)
+        <select id="mode">
+          <option value="auto">Auto (par défaut) : agir sans demander, sauf paiement, envoi, suppression</option>
+          <option value="plan">Planifier : proposer un plan, puis agir une fois approuvé</option>
+          <option value="ask">Demander : permission avant d'agir sur chaque nouveau site</option>
+        </select>
+      </label>
+      <p class="muted"><span id="sitesInfo"></span> <button type="button" id="forgetSites" class="link">Oublier ces sites</button></p>
+      <label class="check"><input id="allowJs" type="checkbox"> Autoriser l'outil run_js (exécution de JavaScript dans les pages)</label>
+      <label class="check"><input id="useMemory" type="checkbox"> Donner la mémoire partagée à chaque tâche</label>
+    </div>
+
+    <div class="group">
+      <h3>Voix et dictée</h3>
+      <label>Langue parlée
+        <select id="dictationLang">
+          <option value="auto">Celle du navigateur</option>
+          <option value="fr-FR">Français (France)</option>
+          <option value="fr-CA">Français (Canada)</option>
+          <option value="fr-BE">Français (Belgique)</option>
+          <option value="fr-CH">Français (Suisse)</option>
+          <option value="en-US">English (US)</option>
+          <option value="en-GB">English (UK)</option>
+          <option value="es-ES">Español</option>
+          <option value="de-DE">Deutsch</option>
+          <option value="it-IT">Italiano</option>
+          <option value="pt-PT">Português</option>
+          <option value="nl-NL">Nederlands</option>
+        </select>
+      </label>
+      <label class="check"><input id="dictationAutoSend" type="checkbox"> Envoyer le message dès que j'ai fini de parler</label>
+      <label>Mowu lit ses réponses à voix haute
+        <select id="voice">
+          <option value="dictated">Quand j'ai dicté ma demande</option>
+          <option value="always">Toujours</option>
+          <option value="never">Jamais</option>
+        </select>
+      </label>
+      <p class="muted">La dictée utilise la reconnaissance vocale de Chrome : sur l'ordinateur quand Chrome l'a installée pour cette langue, sinon par le service vocal en ligne de Google. La voix de Mowu est celle de votre système.</p>
+    </div>
+
+    <div class="group">
+      <h3>Assistant</h3>
+      <label class="check"><input id="verbose" type="checkbox"> Afficher le détail de ce que fait Mowu (sinon replié sous chaque réponse)</label>
+      <label class="check"><input id="learnHabits" type="checkbox"> Apprendre mes habitudes (demandes, sites, moments) pour me suggérer des tâches</label>
+      <p class="muted"><span id="habitsInfo"></span> <button type="button" id="forgetHabits" class="link">Oublier mes habitudes</button></p>
+    </div>
+
+    <div class="group" id="dataGroup">
+      <h3>Vos données, pour un autre agent</h3>
+      <p class="muted" style="margin-top:2px">Tout ce que Mowu sait de vous, dans un format structuré : réglages, mode, sites autorisés, mémoire, tâches, habitudes, connecteurs et conversations. Les clés API, les jetons et le coffre d'identifiants ne sont jamais exportés.</p>
+      <div class="actions-row" style="justify-content:flex-start;flex-wrap:wrap">
+        <button type="button" id="exportJson" class="btn sm" data-icon="export" data-icon-size="15">Exporter (JSON)</button>
+        <button type="button" id="exportMd" class="btn sm" data-icon="file" data-icon-size="15">Brief pour un LLM (Markdown)</button>
+        <button type="button" id="importProfile" class="btn sm" data-icon="upload" data-icon-size="15">Importer…</button>
+        <input type="file" id="importInput" accept="application/json,.json" hidden>
+      </div>
+      <p class="muted" id="dataInfo" role="status"></p>
+    </div>
+
+    <div class="group">
+      <h3>OpenCode / MCP</h3>
+      <label class="check"><input id="bridgeEnabled" type="checkbox"> Se connecter au pont MCP local</label>
+      <label>Port du pont
+        <input id="bridgePort" type="number" min="1024" max="65535">
+      </label>
+      <p class="muted">Lancez le pont depuis OpenCode (voir le README) : l'extension s'y connecte toute seule sur 127.0.0.1.</p>
+    </div>
+
+    <p class="muted note">Les clés API sont stockées dans ce navigateur (chrome.storage.local), sans chiffrement. Les identifiants sont chiffrés.</p>
+    <div class="settings-bar">
+      <span id="saved" class="muted" role="status"></span>
+      <button type="button" id="saveSettings" class="btn primary">Enregistrer</button>
+    </div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

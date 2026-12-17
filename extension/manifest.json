@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Mowu — agent navigateur multi-modèles",
+  "short_name": "Mowu",
+  "version": "0.3.0",
+  "description": "Un agent qui pilote Chrome avec le modèle de votre choix (Claude, GPT, Gemini, Mistral, Ollama…) ou depuis OpenCode via MCP.",
+  "icons": {
+    "16": "icons/mowu-16.png",
+    "32": "icons/mowu-32.png",
+    "48": "icons/mowu-48.png",
+    "128": "icons/mowu-128.png"
+  },
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "debugger",
+    "storage",
+    "alarms",
+    "downloads",
+    "identity",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "action": {
+    "default_title": "Ouvrir Mowu",
+    "default_icon": {
+      "16": "icons/mowu-16.png",
+      "32": "icons/mowu-32.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "description": "Ouvrir Mowu"
+    },
+    "stop-pilote": {
+      "description": "Arrêter Mowu"
+    }
+  }
+}

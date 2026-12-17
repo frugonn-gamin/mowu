@@ -1,0 +1,19 @@
+{
+  "name": "pilote-bridge",
+  "version": "0.3.0",
+  "license": "MIT",
+  "author": "Gam'in Tech SAS",
+  "repository": { "type": "git", "url": "https://github.com/frugonn-gamin/mowu.git" },
+  "description": "Serveur MCP (stdio) qui relie OpenCode — ou tout client MCP — à l'extension Chrome Mowu.",
+  "type": "module",
+  "bin": { "pilote-bridge": "server.js" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/smoke.mjs && node test/mcp-client.test.mjs",
+    "test:e2e": "node test/e2e-chrome.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
